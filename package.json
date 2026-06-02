@@ -11,7 +11,8 @@
   },
   "scripts": {
     "start": "node app.js",
-    "createAdmin": "node createAdmin.js"
+    "createAdmin": "node createAdmin.js",
+    "seedKbo": "node seedKbo2026.js"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
