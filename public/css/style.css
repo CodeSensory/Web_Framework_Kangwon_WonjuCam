@@ -146,7 +146,13 @@ textarea {
 
 .top-body {
   font-size: var(--font-size-md);
-  margin: 5px 0 30px 0;
+  margin: 5px 0 8px 0;
+  color: var(--gray);
+}
+
+.top-disclaimer {
+  font-size: 0.9rem;
+  margin: 0 0 30px 0;
   color: var(--gray);
 }
 

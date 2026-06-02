@@ -12,7 +12,9 @@
   "scripts": {
     "start": "node app.js",
     "createAdmin": "node createAdmin.js",
-    "seedKbo": "node seedKbo2026.js"
+    "seedKbo": "node seedKbo2026.js",
+    "exportCsv": "node exportCsv.js",
+    "importCsv": "node importCsv.js"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
