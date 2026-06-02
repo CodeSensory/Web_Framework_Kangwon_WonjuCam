@@ -1,0 +1,26 @@
+<a href="/manage">&larr; 뒤로</a>
+<div class="admin-title">
+  <h2><%= locals.title %></h2>
+</div>
+
+<form action="/manage/edit/<%= player._id %>?_method=PUT" method="POST">
+  <label for="name"><b>이름</b></label>
+  <input type="text" name="name" id="name" value="<%= player.name %>" required>
+
+  <label for="number"><b>등번호</b></label>
+  <input type="number" name="number" id="number" value="<%= player.number %>" required>
+
+  <label for="team"><b>팀</b></label>
+  <input type="text" name="team" id="team" value="<%= player.team %>" required>
+
+  <label for="position"><b>포지션</b></label>
+  <input type="text" name="position" id="position" value="<%= player.position %>" required>
+
+  <label for="type"><b>유형</b></label>
+  <select name="type" id="type" required>
+    <option value="타자" <%= player.type === "타자" ? "selected" : "" %>>타자</option>
+    <option value="투수" <%= player.type === "투수" ? "selected" : "" %>>투수</option>
+  </select>
+
+  <input type="submit" value="수정" class="btn">
+</form>

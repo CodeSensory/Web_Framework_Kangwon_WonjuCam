@@ -1,0 +1,26 @@
+<a href="/manage">&larr; 뒤로</a>
+<div class="admin-title">
+  <h2><%= locals.title %></h2>
+</div>
+
+<form action="/manage/add" method="POST">
+  <label for="name"><b>이름</b></label>
+  <input type="text" name="name" id="name" required>
+
+  <label for="number"><b>등번호</b></label>
+  <input type="number" name="number" id="number" required>
+
+  <label for="team"><b>팀</b></label>
+  <input type="text" name="team" id="team" required>
+
+  <label for="position"><b>포지션</b></label>
+  <input type="text" name="position" id="position" placeholder="예: 중견수, 선발투수" required>
+
+  <label for="type"><b>유형</b></label>
+  <select name="type" id="type" required>
+    <option value="타자">타자</option>
+    <option value="투수">투수</option>
+  </select>
+
+  <input type="submit" value="등록" class="btn">
+</form>

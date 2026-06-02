@@ -1,0 +1,21 @@
+<h1><%= locals.title %></h1>
+
+<table class="stat-table">
+  <thead>
+    <tr><th>등번호</th><th>이름</th><th>팀</th><th>포지션</th><th>유형</th></tr>
+  </thead>
+  <tbody>
+    <% players.forEach(player => { %>
+      <tr>
+        <td><%= player.number %></td>
+        <td><a href="/player/<%= player._id %>"><%= player.name %></a></td>
+        <td><%= player.team %></td>
+        <td><%= player.position %></td>
+        <td><%= player.type %></td>
+      </tr>
+    <% }) %>
+    <% if (players.length === 0) { %>
+      <tr><td colspan="5" class="empty">등록된 선수가 없습니다.</td></tr>
+    <% } %>
+  </tbody>
+</table>

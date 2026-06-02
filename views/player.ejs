@@ -1,0 +1,98 @@
+<a href="/players">&larr; 선수 목록</a>
+
+<div class="player-head">
+  <h1><%= player.name %> <span class="player-num">#<%= player.number %></span></h1>
+  <p class="player-meta"><%= player.team %> · <%= player.position %> · <%= player.type %></p>
+</div>
+
+<% if (player.type === "타자") { %>
+  <h2>타격 통산 기록</h2>
+  <table class="stat-table">
+    <thead>
+      <tr><th>경기</th><th>타수</th><th>안타</th><th>홈런</th><th>타점</th><th>타율</th><th>출루율</th><th>장타율</th><th>OPS</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><%= batting.games %></td>
+        <td><%= batting.ab %></td>
+        <td><%= batting.hits %></td>
+        <td><%= batting.hr %></td>
+        <td><%= batting.rbi %></td>
+        <td><%= batting.avgStr %></td>
+        <td><%= batting.obpStr %></td>
+        <td><%= batting.slgStr %></td>
+        <td><%= batting.opsStr %></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>경기별 타격 기록</h3>
+  <table class="stat-table">
+    <thead>
+      <tr><th>날짜</th><th>상대</th><th>타수</th><th>안타</th><th>2B</th><th>3B</th><th>HR</th><th>볼넷</th><th>타점</th></tr>
+    </thead>
+    <tbody>
+      <% battingRecords.forEach(r => { %>
+        <tr>
+          <td><%= r.gameDate.toLocaleDateString("ko-KR") %></td>
+          <td><%= r.opponent %></td>
+          <td><%= r.ab %></td>
+          <td><%= r.hits %></td>
+          <td><%= r.doubles %></td>
+          <td><%= r.triples %></td>
+          <td><%= r.hr %></td>
+          <td><%= r.bb %></td>
+          <td><%= r.rbi %></td>
+        </tr>
+      <% }) %>
+      <% if (battingRecords.length === 0) { %>
+        <tr><td colspan="9" class="empty">기록 없음</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+<% } %>
+
+<% if (player.type === "투수") { %>
+  <h2>투수 통산 기록</h2>
+  <table class="stat-table">
+    <thead>
+      <tr><th>경기</th><th>이닝</th><th>승</th><th>패</th><th>세이브</th><th>탈삼진</th><th>ERA</th><th>WHIP</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><%= pitching.games %></td>
+        <td><%= pitching.ipStr %></td>
+        <td><%= pitching.win %></td>
+        <td><%= pitching.loss %></td>
+        <td><%= pitching.saves %></td>
+        <td><%= pitching.so %></td>
+        <td><%= pitching.eraStr %></td>
+        <td><%= pitching.whipStr %></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>경기별 투수 기록</h3>
+  <table class="stat-table">
+    <thead>
+      <tr><th>날짜</th><th>상대</th><th>이닝</th><th>자책</th><th>탈삼진</th><th>볼넷</th><th>피안타</th><th>결과</th></tr>
+    </thead>
+    <tbody>
+      <% pitchingRecords.forEach(r => { %>
+        <tr>
+          <td><%= r.gameDate.toLocaleDateString("ko-KR") %></td>
+          <td><%= r.opponent %></td>
+          <td><%= r.ip %></td>
+          <td><%= r.er %></td>
+          <td><%= r.so %></td>
+          <td><%= r.bb %></td>
+          <td><%= r.hits %></td>
+          <td><%= r.win ? "승" : (r.loss ? "패" : (r.saves ? "세이브" : "-")) %></td>
+        </tr>
+      <% }) %>
+      <% if (pitchingRecords.length === 0) { %>
+        <tr><td colspan="8" class="empty">기록 없음</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+<% } %>

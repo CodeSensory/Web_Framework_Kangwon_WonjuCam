@@ -1,0 +1,31 @@
+<div class="admin-title">
+  <h2><%= locals.title %></h2>
+  <a href="/manage/add" class="btn">+ 선수 등록</a>
+</div>
+
+<table class="stat-table">
+  <thead>
+    <tr><th>등번호</th><th>이름</th><th>팀</th><th>포지션</th><th>유형</th><th>관리</th></tr>
+  </thead>
+  <tbody>
+    <% players.forEach(player => { %>
+      <tr>
+        <td><%= player.number %></td>
+        <td><%= player.name %></td>
+        <td><%= player.team %></td>
+        <td><%= player.position %></td>
+        <td><%= player.type %></td>
+        <td class="admin-post-controls">
+          <a href="/manage/<%= player._id %>/records" class="btn">기록</a>
+          <a href="/manage/edit/<%= player._id %>" class="btn">편집</a>
+          <form action="/manage/delete/<%= player._id %>?_method=DELETE" method="POST">
+            <input type="submit" value="삭제" class="btn-delete btn">
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+    <% if (players.length === 0) { %>
+      <tr><td colspan="6" class="empty">등록된 선수가 없습니다.</td></tr>
+    <% } %>
+  </tbody>
+</table>

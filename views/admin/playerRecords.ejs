@@ -1,0 +1,102 @@
+<a href="/manage">&larr; 선수 관리</a>
+<div class="admin-title">
+  <h2><%= player.name %> #<%= player.number %> · <%= player.type %></h2>
+</div>
+
+<% if (player.type === "타자") { %>
+  <h3>타격 기록 추가</h3>
+  <form action="/manage/<%= player._id %>/batting" method="POST" class="record-form">
+    <div class="record-grid">
+      <label>경기일<input type="date" name="gameDate" required></label>
+      <label>상대팀<input type="text" name="opponent" required></label>
+      <label>타수<input type="number" name="ab" value="0" min="0"></label>
+      <label>안타<input type="number" name="hits" value="0" min="0"></label>
+      <label>2루타<input type="number" name="doubles" value="0" min="0"></label>
+      <label>3루타<input type="number" name="triples" value="0" min="0"></label>
+      <label>홈런<input type="number" name="hr" value="0" min="0"></label>
+      <label>볼넷<input type="number" name="bb" value="0" min="0"></label>
+      <label>사구<input type="number" name="hbp" value="0" min="0"></label>
+      <label>희생플라이<input type="number" name="sf" value="0" min="0"></label>
+      <label>타점<input type="number" name="rbi" value="0" min="0"></label>
+    </div>
+    <input type="submit" value="기록 추가" class="btn">
+  </form>
+
+  <h3>타격 기록 목록</h3>
+  <table class="stat-table">
+    <thead>
+      <tr><th>날짜</th><th>상대</th><th>타수</th><th>안타</th><th>2B</th><th>3B</th><th>HR</th><th>볼넷</th><th>타점</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% battingRecords.forEach(r => { %>
+        <tr>
+          <td><%= r.gameDate.toLocaleDateString("ko-KR") %></td>
+          <td><%= r.opponent %></td>
+          <td><%= r.ab %></td>
+          <td><%= r.hits %></td>
+          <td><%= r.doubles %></td>
+          <td><%= r.triples %></td>
+          <td><%= r.hr %></td>
+          <td><%= r.bb %></td>
+          <td><%= r.rbi %></td>
+          <td>
+            <form action="/manage/batting/<%= r._id %>?_method=DELETE" method="POST">
+              <input type="submit" value="삭제" class="btn-delete btn">
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (battingRecords.length === 0) { %>
+        <tr><td colspan="10" class="empty">기록 없음</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+<% } %>
+
+<% if (player.type === "투수") { %>
+  <h3>투수 기록 추가</h3>
+  <form action="/manage/<%= player._id %>/pitching" method="POST" class="record-form">
+    <div class="record-grid">
+      <label>경기일<input type="date" name="gameDate" required></label>
+      <label>상대팀<input type="text" name="opponent" required></label>
+      <label>이닝(예 5.2)<input type="number" name="ip" value="0" min="0" step="0.1"></label>
+      <label>자책점<input type="number" name="er" value="0" min="0"></label>
+      <label>탈삼진<input type="number" name="so" value="0" min="0"></label>
+      <label>볼넷<input type="number" name="bb" value="0" min="0"></label>
+      <label>피안타<input type="number" name="hits" value="0" min="0"></label>
+      <label>승<input type="number" name="win" value="0" min="0" max="1"></label>
+      <label>패<input type="number" name="loss" value="0" min="0" max="1"></label>
+      <label>세이브<input type="number" name="saves" value="0" min="0" max="1"></label>
+    </div>
+    <input type="submit" value="기록 추가" class="btn">
+  </form>
+
+  <h3>투수 기록 목록</h3>
+  <table class="stat-table">
+    <thead>
+      <tr><th>날짜</th><th>상대</th><th>이닝</th><th>자책</th><th>탈삼진</th><th>볼넷</th><th>피안타</th><th>결과</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% pitchingRecords.forEach(r => { %>
+        <tr>
+          <td><%= r.gameDate.toLocaleDateString("ko-KR") %></td>
+          <td><%= r.opponent %></td>
+          <td><%= r.ip %></td>
+          <td><%= r.er %></td>
+          <td><%= r.so %></td>
+          <td><%= r.bb %></td>
+          <td><%= r.hits %></td>
+          <td><%= r.win ? "승" : (r.loss ? "패" : (r.saves ? "세이브" : "-")) %></td>
+          <td>
+            <form action="/manage/pitching/<%= r._id %>?_method=DELETE" method="POST">
+              <input type="submit" value="삭제" class="btn-delete btn">
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (pitchingRecords.length === 0) { %>
+        <tr><td colspan="9" class="empty">기록 없음</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+<% } %>

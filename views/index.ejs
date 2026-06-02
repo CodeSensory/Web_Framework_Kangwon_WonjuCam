@@ -1,0 +1,98 @@
+<div class="top">
+  <h1 class="top-heading">⚾ 야구 기록실</h1>
+  <p class="top-body">선수들의 경기 기록을 모아 타율·OPS·평균자책점 등을 자동으로 집계합니다.</p>
+</div>
+
+<section class="rank-grid">
+  <!-- 타율 순위 -->
+  <div class="rank-card">
+    <h2 class="rank-title">타율 TOP</h2>
+    <table class="stat-table">
+      <thead>
+        <tr><th>순위</th><th>선수</th><th>팀</th><th>타율</th></tr>
+      </thead>
+      <tbody>
+        <% byAvg.forEach((row, i) => { %>
+          <tr>
+            <td><%= i + 1 %></td>
+            <td><a href="/player/<%= row.player._id %>"><%= row.player.name %></a></td>
+            <td><%= row.player.team %></td>
+            <td><%= row.stats.avgStr %></td>
+          </tr>
+        <% }) %>
+        <% if (byAvg.length === 0) { %>
+          <tr><td colspan="4" class="empty">기록 없음</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 홈런 순위 -->
+  <div class="rank-card">
+    <h2 class="rank-title">홈런 TOP</h2>
+    <table class="stat-table">
+      <thead>
+        <tr><th>순위</th><th>선수</th><th>팀</th><th>홈런</th></tr>
+      </thead>
+      <tbody>
+        <% byHr.forEach((row, i) => { %>
+          <tr>
+            <td><%= i + 1 %></td>
+            <td><a href="/player/<%= row.player._id %>"><%= row.player.name %></a></td>
+            <td><%= row.player.team %></td>
+            <td><%= row.stats.hr %></td>
+          </tr>
+        <% }) %>
+        <% if (byHr.length === 0) { %>
+          <tr><td colspan="4" class="empty">기록 없음</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 평균자책점 순위 -->
+  <div class="rank-card">
+    <h2 class="rank-title">평균자책점 TOP</h2>
+    <table class="stat-table">
+      <thead>
+        <tr><th>순위</th><th>선수</th><th>팀</th><th>ERA</th></tr>
+      </thead>
+      <tbody>
+        <% byEra.forEach((row, i) => { %>
+          <tr>
+            <td><%= i + 1 %></td>
+            <td><a href="/player/<%= row.player._id %>"><%= row.player.name %></a></td>
+            <td><%= row.player.team %></td>
+            <td><%= row.stats.eraStr %></td>
+          </tr>
+        <% }) %>
+        <% if (byEra.length === 0) { %>
+          <tr><td colspan="4" class="empty">기록 없음</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 다승 순위 -->
+  <div class="rank-card">
+    <h2 class="rank-title">다승 TOP</h2>
+    <table class="stat-table">
+      <thead>
+        <tr><th>순위</th><th>선수</th><th>팀</th><th>승</th></tr>
+      </thead>
+      <tbody>
+        <% byWin.forEach((row, i) => { %>
+          <tr>
+            <td><%= i + 1 %></td>
+            <td><a href="/player/<%= row.player._id %>"><%= row.player.name %></a></td>
+            <td><%= row.player.team %></td>
+            <td><%= row.stats.win %></td>
+          </tr>
+        <% }) %>
+        <% if (byWin.length === 0) { %>
+          <tr><td colspan="4" class="empty">기록 없음</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</section>
