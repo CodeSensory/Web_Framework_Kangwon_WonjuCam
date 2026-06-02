@@ -1,0 +1,21 @@
+<a href="/manage/<%= player._id %>/records">&larr; 기록 관리</a>
+<div class="admin-title">
+  <h2><%= locals.title %> — <%= player.name %></h2>
+</div>
+
+<form action="/manage/batting/<%= record._id %>/edit?_method=PUT" method="POST" class="record-form">
+  <div class="record-grid">
+    <label>경기일<input type="date" name="gameDate" value="<%= record.gameDate.toISOString().slice(0, 10) %>" required></label>
+    <label>상대팀<input type="text" name="opponent" value="<%= record.opponent %>" required></label>
+    <label>타수<input type="number" name="ab" value="<%= record.ab %>" min="0"></label>
+    <label>안타<input type="number" name="hits" value="<%= record.hits %>" min="0"></label>
+    <label>2루타<input type="number" name="doubles" value="<%= record.doubles %>" min="0"></label>
+    <label>3루타<input type="number" name="triples" value="<%= record.triples %>" min="0"></label>
+    <label>홈런<input type="number" name="hr" value="<%= record.hr %>" min="0"></label>
+    <label>볼넷<input type="number" name="bb" value="<%= record.bb %>" min="0"></label>
+    <label>사구<input type="number" name="hbp" value="<%= record.hbp %>" min="0"></label>
+    <label>희생플라이<input type="number" name="sf" value="<%= record.sf %>" min="0"></label>
+    <label>타점<input type="number" name="rbi" value="<%= record.rbi %>" min="0"></label>
+  </div>
+  <input type="submit" value="수정" class="btn">
+</form>

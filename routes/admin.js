@@ -217,6 +217,48 @@ router.post(
 );
 
 /**
+ * GET /manage/batting/:recordId/edit
+ * 타격 기록 수정 폼
+ */
+router.get(
+  "/manage/batting/:recordId/edit",
+  checkLogin,
+  asyncHandler(async (req, res) => {
+    const record = await BattingRecord.findById(req.params.recordId);
+    const player = await Player.findById(record.player);
+    const locals = { title: "타격 기록 수정" };
+    res.render("admin/editBatting", { locals, record, player, layout: adminLayout });
+  })
+);
+
+/**
+ * PUT /manage/batting/:recordId/edit
+ * 타격 기록 수정
+ */
+router.put(
+  "/manage/batting/:recordId/edit",
+  checkLogin,
+  asyncHandler(async (req, res) => {
+    const record = await BattingRecord.findById(req.params.recordId);
+    const b = req.body;
+    await BattingRecord.findByIdAndUpdate(req.params.recordId, {
+      gameDate: b.gameDate,
+      opponent: b.opponent,
+      ab: b.ab,
+      hits: b.hits,
+      doubles: b.doubles,
+      triples: b.triples,
+      hr: b.hr,
+      bb: b.bb,
+      hbp: b.hbp,
+      sf: b.sf,
+      rbi: b.rbi,
+    });
+    res.redirect(`/manage/${record.player}/records`);
+  })
+);
+
+/**
  * DELETE /manage/batting/:recordId
  * 타격 기록 삭제
  */
@@ -254,6 +296,47 @@ router.post(
       saves: p.saves,
     });
     res.redirect(`/manage/${req.params.id}/records`);
+  })
+);
+
+/**
+ * GET /manage/pitching/:recordId/edit
+ * 투수 기록 수정 폼
+ */
+router.get(
+  "/manage/pitching/:recordId/edit",
+  checkLogin,
+  asyncHandler(async (req, res) => {
+    const record = await PitchingRecord.findById(req.params.recordId);
+    const player = await Player.findById(record.player);
+    const locals = { title: "투수 기록 수정" };
+    res.render("admin/editPitching", { locals, record, player, layout: adminLayout });
+  })
+);
+
+/**
+ * PUT /manage/pitching/:recordId/edit
+ * 투수 기록 수정
+ */
+router.put(
+  "/manage/pitching/:recordId/edit",
+  checkLogin,
+  asyncHandler(async (req, res) => {
+    const record = await PitchingRecord.findById(req.params.recordId);
+    const p = req.body;
+    await PitchingRecord.findByIdAndUpdate(req.params.recordId, {
+      gameDate: p.gameDate,
+      opponent: p.opponent,
+      ip: p.ip,
+      er: p.er,
+      so: p.so,
+      bb: p.bb,
+      hits: p.hits,
+      win: p.win,
+      loss: p.loss,
+      saves: p.saves,
+    });
+    res.redirect(`/manage/${record.player}/records`);
   })
 );
 

@@ -39,7 +39,8 @@
           <td><%= r.hr %></td>
           <td><%= r.bb %></td>
           <td><%= r.rbi %></td>
-          <td>
+          <td class="admin-post-controls">
+            <a href="/manage/batting/<%= r._id %>/edit" class="btn">편집</a>
             <form action="/manage/batting/<%= r._id %>?_method=DELETE" method="POST">
               <input type="submit" value="삭제" class="btn-delete btn">
             </form>
@@ -87,7 +88,8 @@
           <td><%= r.bb %></td>
           <td><%= r.hits %></td>
           <td><%= r.win ? "승" : (r.loss ? "패" : (r.saves ? "세이브" : "-")) %></td>
-          <td>
+          <td class="admin-post-controls">
+            <a href="/manage/pitching/<%= r._id %>/edit" class="btn">편집</a>
             <form action="/manage/pitching/<%= r._id %>?_method=DELETE" method="POST">
               <input type="submit" value="삭제" class="btn-delete btn">
             </form>

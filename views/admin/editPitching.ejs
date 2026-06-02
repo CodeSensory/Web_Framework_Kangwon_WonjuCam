@@ -1,0 +1,20 @@
+<a href="/manage/<%= player._id %>/records">&larr; 기록 관리</a>
+<div class="admin-title">
+  <h2><%= locals.title %> — <%= player.name %></h2>
+</div>
+
+<form action="/manage/pitching/<%= record._id %>/edit?_method=PUT" method="POST" class="record-form">
+  <div class="record-grid">
+    <label>경기일<input type="date" name="gameDate" value="<%= record.gameDate.toISOString().slice(0, 10) %>" required></label>
+    <label>상대팀<input type="text" name="opponent" value="<%= record.opponent %>" required></label>
+    <label>이닝(예 5.2)<input type="number" name="ip" value="<%= record.ip %>" min="0" step="0.1"></label>
+    <label>자책점<input type="number" name="er" value="<%= record.er %>" min="0"></label>
+    <label>탈삼진<input type="number" name="so" value="<%= record.so %>" min="0"></label>
+    <label>볼넷<input type="number" name="bb" value="<%= record.bb %>" min="0"></label>
+    <label>피안타<input type="number" name="hits" value="<%= record.hits %>" min="0"></label>
+    <label>승<input type="number" name="win" value="<%= record.win %>" min="0" max="1"></label>
+    <label>패<input type="number" name="loss" value="<%= record.loss %>" min="0" max="1"></label>
+    <label>세이브<input type="number" name="saves" value="<%= record.saves %>" min="0" max="1"></label>
+  </div>
+  <input type="submit" value="수정" class="btn">
+</form>
