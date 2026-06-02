@@ -6,8 +6,10 @@ const bcrypt = require("bcrypt");
 const dns = require("dns");
 const User = require("./models/User");
 
-// mongodb+srv 의 DNS SRV 조회 실패 방지 (config/db.js와 동일)
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
+// mongodb+srv 의 DNS SRV 조회 실패 방지 (로컬 전용, config/db.js와 동일)
+if (!process.env.RENDER) {
+  dns.setServers(["8.8.8.8", "1.1.1.1"]);
+}
 
 async function run() {
   await mongoose.connect(process.env.MONGODB_URI);
